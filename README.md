@@ -12,9 +12,13 @@ Custom [Keycloak](https://www.keycloak.org/) image for
   from the Dashboard client (`https://dashboard.<domain>/api/keycloak-theme`),
   compiled on each request from the organisation theme and logo of the stack, so
   that these pages look like the applications. Otherwise the built-in login
-  stylesheet applies, its background and logo templated at container startup
-  from the `KC_LOGIN_CSS_BACKGROUND` and `KC_LOGIN_CSS_LOGO_BACKGROUND` env vars,
-  and the Account console keeps the Keycloak look (see `entrypoint.sh`).
+  stylesheet applies and the Account console keeps the Keycloak look (see
+  `entrypoint.sh`).
+
+  `KC_LOGIN_CSS_BACKGROUND` and `KC_LOGIN_CSS_LOGO_BACKGROUND` (CSS `background`
+  values) set the background and logo of the login pages, overriding those of
+  `KC_THEME_CSS_URL` when set (default without it: `#f1f1f1` and the built-in
+  logo).
 
 The image is built with `KC_DB=postgres` and health endpoints enabled, and is meant
 to be started with `start --optimized`.
