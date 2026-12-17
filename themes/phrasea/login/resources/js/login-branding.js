@@ -156,6 +156,7 @@
                 var horizontal = logoPosition === 'header-left' ? 'left 5%' : logoPosition === 'header-right' ? 'right 5%' : 'center';
                 css.push('#kc-header-wrapper { background: ' + cssUrl(logoUrl) + ' no-repeat ' + horizontal + ' center / contain;'
                     + ' min-height: clamp(' + (2 * scale) + 'rem, ' + (9 * scale) + 'vh, ' + (4 * scale) + 'rem); margin: 24px 0; }');
+                css.push('#kc-header { display: flow-root; }');
             }
             css.push('.login-branding-form-logo { display: block; margin: 0 auto 12px; object-fit: contain;'
                 + ' max-height: clamp(' + (1.75 * scale) + 'rem, ' + (8 * scale) + 'vh, ' + (3.5 * scale) + 'rem);'
